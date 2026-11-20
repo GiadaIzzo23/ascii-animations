@@ -1,5 +1,3 @@
-"""Connection: occhi -> zoom nella pupilla -> buio con scintille (in loop)."""
-
 import time
 import numpy as np
 

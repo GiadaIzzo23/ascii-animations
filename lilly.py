@@ -1,8 +1,3 @@
-"""Lillies: un gambo cresce dal basso, nasce un bocciolo rosa/bianco e si schiude un giglio rosa/arancione.
-
-Tempi (in secondi, in loop):  0-6 gambo e foglie | 5-9 bocciolo | 9-13 il bocciolo si gonfia
-                              13-19 il giglio si schiude | 19-22 dissolvenza e si ricomincia
-"""
 import time
 import numpy as np
 

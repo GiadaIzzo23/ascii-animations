@@ -1,13 +1,3 @@
-"""Saturno, fatto di testo: le 18 righe di Python del video, ma in una finestra invece che nel terminale.
-
-COME FUNZIONA (in breve)
-1. La funzione cell(x, y) contiene la matematica del video: per ogni cella della griglia calcola
-   quanta "luce" c'è (light) e la trasforma in un numero q da 0 a 255.
-2. Da q si ricavano due cose: il carattere (più luce = carattere più denso, da " " a "@")
-   e il colore (dorato: più luce = più chiaro).
-3. Invece di print(), le celle vengono disegnate in un'immagine e mostrate nella finestra.
-   Compaiono in ordine, riga per riga, sempre più in fretta, come nel video.
-"""
 import time
 from math import sin
 import numpy as np

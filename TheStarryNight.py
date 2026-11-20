@@ -1,18 +1,3 @@
-"""The Starry Night: il dipinto vero di Van Gogh trasformato in caratteri colorati e animato.
-
-L'immagine del dipinto è già incorporata in questo file (in fondo): non serve scaricare niente.
-
-PER SCEGLIERE TU I PUNTI DI PARTENZA: modifica la lista SEEDS qui sotto.
-Ogni punto è (x, y) con valori da 0 a 1: (0, 0) è l'angolo in alto a sinistra, (1, 1) quello in basso a destra.
-
-COME FUNZIONA (in breve)
-1. L'immagine viene ridotta a una griglia di W x H celle. Di ogni cella leggiamo il colore del dipinto.
-2. La luminosità di quel colore sceglie il carattere (più luce = carattere più denso), e il colore tinge il carattere.
-3. Per far "respirare" il dipinto, a ogni istante leggiamo i colori un po' spostati: lo spostamento (warp) cambia
-   col tempo, così le pennellate del cielo sembrano scorrere e il cipresso ondeggia.
-4. Le stelle sono le zone più luminose del cielo: le facciamo pulsare e aggiungiamo un alone.
-5. La pittura compare da più punti di partenza che si allargano come una macchia finché si uniscono.
-"""
 import base64
 import io
 import time
