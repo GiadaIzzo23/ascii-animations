@@ -1,6 +1,6 @@
 # ASCII animations
 
-Four small Python scripts that turn maths and images into animated, coloured ASCII art, drawn in a window instead of the terminal.
+Five small Python scripts that turn maths and images into animated, coloured ASCII art, drawn in a window instead of the terminal.
 Everything is generated in code with NumPy and Pillow: no image files to download, no video, no extra assets.
 
 | Script | What it draws |
@@ -9,6 +9,7 @@ Everything is generated in code with NumPy and Pillow: no image files to downloa
 | [`connection.py`](connection.py) | A pair of eyes, a zoom into the pupil, then darkness full of sparks |
 | [`saturno.py`](saturno.py) | Saturn, computed by a short formula and revealed cell by cell |
 | [`TheStarryNight.py`](TheStarryNight.py) | Van Gogh's *The Starry Night* as moving coloured characters |
+| [`christmas_tree.py`](christmas_tree.py) | A golden circle, a ring of light that builds a Christmas tree, then a star and coloured lights |
 
 ## Run it
 
@@ -31,7 +32,7 @@ source venv/bin/activate
 python3 lilly.py
 ```
 
-While the environment is active you see `(venv)` at the start of the prompt. Run any of the other scripts the same way (`python3 connection.py`, `python3 saturno.py`, `python3 TheStarryNight.py`).
+While the environment is active you see `(venv)` at the start of the prompt. Run any of the other scripts the same way (`python3 connection.py`, `python3 saturno.py`, `python3 TheStarryNight.py`, `python3 christmas_tree.py`).
 
 - Close the animation window with **Esc**.
 - Leave the virtual environment with `deactivate`.
@@ -48,7 +49,7 @@ Each window is large (roughly 700 to 1200 pixels wide). If it does not fit your 
 
 ## How they work
 
-All four scripts follow the same pipeline:
+All five scripts follow the same pipeline:
 
 1. A **scene** function computes, for every cell of a grid of characters, a brightness from 0 to 1 and an RGB colour.
 2. The brightness picks a character from a **ramp**, from empty (`" "`) to dense (`"@"`, `"$"`). More light means a denser character.
@@ -128,6 +129,25 @@ The painting is embedded at the bottom of the file as base64 text, so there is n
 - `WOBBLE` sets how much the sky moves (0 is still, 2 is very agitated).
 - `SPEED` sets how fast the painting spreads.
 - `W`, `H`, `FONT_PX` and `S` trade detail against speed.
+
+## christmas_tree.py
+
+<p align="center">
+  <img src="assets/christmas_tree.gif" alt="A ring of light builds an ASCII Christmas tree, then the star and the lights turn on" width="400">
+</p>
+
+A golden circle fades in on the ground. A ring of light rises from it and the tree appears below the ring, from the base to the top: four tiers with scalloped edges and a trunk, all computed once. When the ring reaches the top the star lights up, and three garlands of coloured lights switch on one after the other. Two gifts appear at the foot of the tree, and the sky is full of twinkling stars. The loop lasts 16 seconds:
+
+| Seconds | Stage |
+| :-- | :-- |
+| 0 to 1.5 | Golden circle |
+| 1.2 to 7.2 | The ring builds the tree |
+| 6.8 to 7.8 | The star lights up |
+| 8 to 11 | Garlands switch on |
+| 8.4 to 9.4 | Gifts appear |
+| 14.6 to 16 | Fade out, then restart |
+
+The shape of the tree is set by `TIERS` (top, bottom and maximum half-width of each tier), and the colours of the lights by `GAR_COL`.
 
 ---
 
