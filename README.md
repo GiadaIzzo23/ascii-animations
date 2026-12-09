@@ -106,7 +106,7 @@ The cells appear row by row, faster and faster, over 7 seconds. Then the finishe
 ## TheStarryNight.py
 
 <p align="center">
-  <img src="assets/starry.webp" alt="The Starry Night painted with moving coloured characters" width="640">
+  <img src="assets/TheStarryNight.gif" alt="The Starry Night painted with moving coloured characters" width="640">
 </p>
 
 The painting is embedded at the bottom of the file as base64 text, so there is nothing to download (this is why the file is much larger than the others). It is reduced to a grid of cells, and each cell reads its colour from the painting.
